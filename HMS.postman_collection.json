@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "Hospital Management System API",
+    "description": "Postman collection for HMS CRUD endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "Create Patient",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Smith\",\n  \"age\": 34,\n  \"gender\": \"Male\",\n  \"phone\": \"+1 (555) 123-4567\",\n  \"email\": \"john.smith@email.com\",\n  \"condition\": \"Hypertension\",\n  \"doctor\": \"Dr. Sarah Wilson\",\n  \"lastVisit\": \"2024-01-15\",\n  \"status\": \"Active\"\n}"
+            },
+            "url": {"raw": "http://localhost:3000/api/patients", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "patients"]}
+          }
+        },
+        {
+          "name": "Get All Patients",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/patients", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "patients"]}}
+        },
+        {
+          "name": "Get Patient By ID",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/patients/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "patients", ":id"]}}
+        },
+        {
+          "name": "Update Patient",
+          "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"status\": \"Inactive\"\n}"}, "url": {"raw": "http://localhost:3000/api/patients/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "patients", ":id"]}}
+        },
+        {
+          "name": "Delete Patient",
+          "request": {"method": "DELETE", "url": {"raw": "http://localhost:3000/api/patients/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "patients", ":id"]}}
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Create Appointment",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient\": \"<patientId>\",\n  \"doctor\": \"Dr. Sarah Wilson\",\n  \"date\": \"2024-01-20\",\n  \"time\": \"09:00 AM\",\n  \"department\": \"Cardiology\",\n  \"type\": \"Consultation\",\n  \"status\": \"Scheduled\",\n  \"room\": \"C-301\",\n  \"notes\": \"Regular checkup\"\n}"
+            },
+            "url": {"raw": "http://localhost:3000/api/appointments", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "appointments"]}
+          }
+        },
+        {
+          "name": "Get All Appointments",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/appointments", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "appointments"]}}
+        },
+        {
+          "name": "Get Appointment By ID",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/appointments/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "appointments", ":id"]}}
+        },
+        {
+          "name": "Update Appointment",
+          "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"status\": \"Completed\"\n}"}, "url": {"raw": "http://localhost:3000/api/appointments/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "appointments", ":id"]}}
+        },
+        {
+          "name": "Delete Appointment",
+          "request": {"method": "DELETE", "url": {"raw": "http://localhost:3000/api/appointments/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "appointments", ":id"]}}
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "Create Doctor",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Sarah Wilson\",\n  \"specialization\": \"Cardiology\",\n  \"department\": \"Heart Institute\",\n  \"experience\": \"15 years\",\n  \"phone\": \"+1 (555) 111-2222\",\n  \"email\": \"sarah.wilson@medicare.com\",\n  \"status\": \"Available\",\n  \"location\": \"Building A, Floor 3\",\n  \"rating\": 4.9,\n  \"patients\": 45\n}"
+            },
+            "url": {"raw": "http://localhost:3000/api/doctors", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "doctors"]}
+          }
+        },
+        {
+          "name": "Get All Doctors",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/doctors", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "doctors"]}}
+        },
+        {
+          "name": "Get Doctor By ID",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/doctors/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "doctors", ":id"]}}
+        },
+        {
+          "name": "Update Doctor",
+          "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"status\": \"Unavailable\"\n}"}, "url": {"raw": "http://localhost:3000/api/doctors/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "doctors", ":id"]}}
+        },
+        {
+          "name": "Delete Doctor",
+          "request": {"method": "DELETE", "url": {"raw": "http://localhost:3000/api/doctors/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "doctors", ":id"]}}
+        }
+      ]
+    },
+    {
+      "name": "Medications",
+      "item": [
+        {
+          "name": "Create Medication",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Amoxicillin\",\n  \"category\": \"Antibiotics\",\n  \"manufacturer\": \"PharmaCorp\",\n  \"stock\": 150,\n  \"status\": \"Available\",\n  \"price\": 12.50,\n  \"lastUpdated\": \"2024-01-10\"\n}"
+            },
+            "url": {"raw": "http://localhost:3000/api/medications", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "medications"]}
+          }
+        },
+        {
+          "name": "Get All Medications",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/medications", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "medications"]}}
+        },
+        {
+          "name": "Get Medication By ID",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/medications/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "medications", ":id"]}}
+        },
+        {
+          "name": "Update Medication",
+          "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"stock\": 200\n}"}, "url": {"raw": "http://localhost:3000/api/medications/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "medications", ":id"]}}
+        },
+        {
+          "name": "Delete Medication",
+          "request": {"method": "DELETE", "url": {"raw": "http://localhost:3000/api/medications/:id", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "medications", ":id"]}}
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get Analytics",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/analytics", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "analytics"]}}
+        }
+      ]
+    },
+    {
+      "name": "Recent Activities",
+      "item": [
+        {
+          "name": "Get Recent Activities",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:3000/api/activities", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api", "activities"]}}
+        }
+      ]
+    }
+  ]
+}
